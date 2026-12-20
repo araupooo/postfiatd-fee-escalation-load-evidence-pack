@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "drops": 10,
+        "level": 256
+      },
+      "case": "fee_level_base",
+      "expected": {
+        "drops": 10,
+        "level": 256
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "tx20_level": 1422222,
+        "tx8_level": 227555
+      },
+      "case": "fee_spike_formula",
+      "expected": {
+        "tx20_level": 1422222,
+        "tx8_level": 227555
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        "queued",
+        "applied"
+      ],
+      "case": "underpriced_transaction",
+      "expected": [
+        "queued",
+        "applied"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "queued",
+        "queue-full-rejected"
+      ],
+      "case": "queue_full",
+      "expected": [
+        "queued",
+        "queue-full-rejected"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "duplicate-rejected",
+        "accepted"
+      ],
+      "case": "duplicate_transaction",
+      "expected": [
+        "duplicate-rejected",
+        "accepted"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "valid",
+        "expired"
+      ],
+      "case": "expired_last_ledger_sequence",
+      "expected": [
+        "valid",
+        "expired"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "rpcAMENDMENT_BLOCKED",
+        "ok"
+      ],
+      "case": "amendment_blocked",
+      "expected": [
+        "rpcAMENDMENT_BLOCKED",
+        "ok"
+      ],
+      "pass": true
+    },
+    {
+      "actual": 128000,
+      "case": "median_floor",
+      "expected": 128000,
+      "pass": true
+    },
+    {
+      "actual": 128000,
+      "case": "min_escalation_multiplier",
+      "expected": 128000,
+      "pass": true
+    }
+  ],
+  "overall_pass": true
+}
